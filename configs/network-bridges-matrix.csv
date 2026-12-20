@@ -1,0 +1,9 @@
+Bridge_Name,VLAN_Aware,VLAN_ID,Subnet,Zone,Gateway_Node,Attached_Workloads,Inter_VLAN_Policy,Logging,Notes
+vmbr0,Yes,10,10.10.0.0/24,LAN,FW-HQ-01,Corporate Workstations (Physical Switch Uplink),Allow HTTPS 443 to RDGW-01; Deny direct RDP 3389 and PVE 8006,Enabled,Workstations never touch PVE mgmt directly
+vmbr0,Yes,20,10.20.0.0/24,DMZ,FW-HQ-01,RDGW-01 (10.20.0.10),Allow TLS 443 ingress; Allow TCP 3389 to SRV-WIN-01 only; Deny Lab/LAN init,Enabled,DMZ guest firewall enabled
+vmbr0,Yes,30,10.30.0.0/24,Servers,FW-HQ-01,SRV-WIN-01 (10.30.0.10); SRV-LNX-02 (10.30.0.20),Allow RDGW-01 proxied 3389 and TLS syslog 6514; Deny direct WAN ingress,Enabled,Daily encrypted backups enabled
+vmbr1,No (Isolated),40,10.40.0.0/24,Lab,FW-HQ-01 (Fenced),PVE-LAB-01 (10.40.0.10); GPO/LAPS Test VMs; Patch Staging,Deny all lateral traffic to 10.10/20/30/50.0.0/24,Enabled,Zero production credentials permitted in Lab
+vmbr0,Yes,50,10.50.0.0/24,AD/Proxmox,FW-HQ-01,DC-01 (10.50.0.10),Allow AD/DNS/RADIUS from authorized segments only; Restrict admin plane,Enabled,Tier-0 identity isolation
+VPN-Tunnel,N/A,99,10.99.0.0/24,VPN,FW-HQ-01,MFA Admin & Remote User VPN Pool,Allow Admin VPN to PVE TCP 8006/22; Allow User VPN to RDGW-01 TCP 443,Enabled,Enforce MFA + idle timeout
+WAN-Ext,N/A,None,203.0.113.10/32,WAN,FW-HQ-01,Perimeter Interface Placeholder (RFC 5737),Explicit Deny TCP 8006 / 22 / 3389 inbound,Enabled,Documentation IP only
+Remote-DR,N/A,None,198.51.100.20/32,Off-Site DR,FW-HQ-01,Encrypted Backup Sync Peer (RFC 5737),Allow encrypted IPsec/PBS sync only (<REDACTED_PSK>),Enabled,Documentation IP only
